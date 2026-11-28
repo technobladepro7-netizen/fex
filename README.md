@@ -19,7 +19,7 @@ Each wake accepts one command. Supported actions are open, play, and search:
 - **Search the web** in your browser.
 - **Find a file** under Desktop, Documents, Downloads, Pictures, and Videos.
 
-You can phrase commands in English or Roman Urdu, for example `Valorant kholo`, `play Shape of You`, `python tutorials dhoondo`, or `mera CV dhoondo`.
+
 
 ## Requirements
 
