@@ -1,0 +1,41 @@
+# FEX — project rules
+
+## Project
+- FEX is a voice-controlled desktop assistant for a Windows PC.
+- Python 3.12, PyQt6, virtual environment in `.venv` at the project root.
+- Always use the `.venv` interpreter (`.venv\Scripts\python.exe`), never system Python.
+
+## Character and UI
+- FEX is a pixel-art ginger cat in a small window that is transparent, always-on-top, and draggable.
+- Sprites live in `assets/sprites/`: `sleeping.png`, `stretching.png`, `listening.png`, `happy.png`.
+- Use only these sprite names; add new sprites to `assets/sprites/` rather than inventing paths elsewhere.
+
+## Behavior
+- FEX sleeps until the wake word "FEX" is heard.
+- Flow: sleeping -> wake (stretching) -> listening (one command only) -> execute -> happy -> back to sleeping.
+- Never leave FEX listening indefinitely; always return to the sleeping state after one command.
+
+## Structure
+- Keep code modular with separate files for: UI, state machine, actions, voice, config.
+- No giant files. Split a module before it grows unwieldy instead of appending to it.
+- `main.py` is the working entry point. Read it before changing anything and do not break it.
+
+## Dependencies
+- Any new dependency must be added to `requirements.txt` and installed into `.venv`.
+- Never add a dependency silently or rely on a globally installed package.
+
+## Safety
+- Actions must never run destructive commands: no deleting, moving, formatting, or killing processes.
+- Allowed action categories only: open, search, play.
+
+## Threading
+- Voice recognition and any long-running task run in background threads.
+- Background threads communicate with the UI only through Qt signals.
+- Never block the UI thread (no `sleep`, blocking I/O, or audio capture on the Qt main thread).
+
+## Errors and logging
+- Log errors to `logs/fex.log`.
+- A failed command must never crash the app: catch, log, recover, and return FEX to sleeping.
+
+## Workflow
+- After each task, state exactly how to run and test the change.

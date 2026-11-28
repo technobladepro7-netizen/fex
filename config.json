@@ -1,0 +1,131 @@
+{
+  "assistant_name": "FEX",
+  "autostart_delay_seconds": 10,
+  "sprite_size": 180,
+  "always_on_top": true,
+  "start_position": null,
+  "timeouts": {
+    "waking_ms": 1200,
+    "listening_ms": 10000,
+    "done_ms": 1500,
+    "work_ms": 600
+  },
+  "ui": {
+    "bubble_ms": 4500,
+    "input_width": 280
+  },
+  "audio": {
+    "input_device": null,
+    "max_gain": 10,
+    "target_peak": 0.3,
+    "vad_aggressiveness": 1,
+    "vad_floor": 0.004,
+    "silence_end_seconds": 1.5,
+    "pre_roll_seconds": 0.4,
+    "gate_ratio": 3
+  },
+  "voice": {
+    "enabled": true,
+    "model": "vosk-model-small-en-us-0.15",
+    "language": "en-us",
+    "sample_rate": 16000,
+    "input_device": null,
+    "silence_ms": 1200,
+    "max_record_s": 10,
+    "speech_start_timeout_s": 6,
+    "vad_threshold": 0.02,
+    "hotkey": "f9",
+    "_available_input_devices": [
+      "0: Microsoft Sound Mapper - Input (MME)",
+      "1: Microphone (High Definition Aud (MME)",
+      "5: Primary Sound Capture Driver (Windows DirectSound)",
+      "6: Microphone (High Definition Audio Device) (Windows DirectSound)",
+      "12: Microphone (High Definition Audio Device) (Windows WASAPI)",
+      "15: Microphone (HD Audio Microphone) (Windows WDM-KS)"
+    ],
+    "_input_device_help": "null uses the Windows default. Set an index number or part of a device name from _available_input_devices.",
+    "_model_help": "vosk-model-small-en-us-0.15 is ~40MB. For better accuracy use vosk-model-en-us-0.22 (~1.8GB). Downloaded automatically on first run to %USERPROFILE%\\.cache\\vosk."
+  },
+  "wake_word": {
+    "enabled": true,
+    "engine": "vosk",
+    "model": "",
+    "variants": [
+      "fex",
+      "hey fex",
+      "fax",
+      "fix",
+      "flex",
+      "facts",
+      "fecks",
+      "feks",
+      "effects",
+      "hey facts",
+      "hey fix"
+    ],
+    "sensitivity": 0.5,
+    "cooldown_s": 2,
+    "_variants_help": "The vosk vocabulary has no word 'fex', so it reports real-sounding words like 'fax' or 'facts' instead. These all count as the wake word. A leading hey/ok/yo is ignored, so 'fex' also matches 'hey fex'. Add whatever yours mishears by watching logs/fex.log for \"Heard ...\".",
+    "_sensitivity_help": "0.0 to 1.0. Higher wakes him more easily but risks false triggers; lower demands a clearer match.",
+    "_engine_help": "vosk is the only engine built in. The detector interface in fex/voice/wakeword.py is ready for porcupine."
+  },
+  "stt": {
+    "provider": "groq",
+    "model": "whisper-large-v3",
+    "temperature": 0,
+    "silence_peak": 0.003,
+    "daily_warn_at": 1800,
+    "log_transcripts": true,
+    "prompt_phrases": [
+      "Valorant kholo",
+      "Spotify chalao",
+      "Shape of You play karo",
+      "mera CV dhoondo",
+      "Chrome open karo"
+    ]
+  },
+  "sounds": {
+    "enabled": true,
+    "volume": 0.8,
+    "wake_file": "assets/sounds/meow.mp3",
+    "task_file": "assets/sounds/meow.mp3"
+  },
+  "llm": {
+    "enabled": true,
+    "model": "gemini-2.5-flash",
+    "timeout_s": 6,
+    "cache_size": 128
+  },
+  "search": {
+    "engine_url": "https://www.google.com/search?q={query}",
+    "max_results": 8,
+    "fuzzy_threshold": 70,
+    "max_depth": 4
+  },
+  "search_dirs": [
+    "%USERPROFILE%\\Desktop",
+    "%USERPROFILE%\\Documents",
+    "%USERPROFILE%\\Downloads",
+    "%USERPROFILE%\\Pictures",
+    "%USERPROFILE%\\Videos"
+  ],
+  "app_paths": {
+    "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "notepad": "notepad.exe",
+    "calculator": "calc.exe",
+    "paint": "mspaint.exe",
+    "explorer": "explorer.exe",
+    "steam": "C:\\Program Files (x86)\\Steam\\steam.exe",
+    "spotify": "%APPDATA%\\Spotify\\Spotify.exe",
+    "discord": [
+      "%LOCALAPPDATA%\\Discord\\Update.exe",
+      "--processStart",
+      "Discord.exe"
+    ],
+    "valorant": [
+      "C:\\Riot Games\\Riot Client\\RiotClientServices.exe",
+      "--launch-product=valorant",
+      "--launch-patchline=live"
+    ]
+  }
+}
