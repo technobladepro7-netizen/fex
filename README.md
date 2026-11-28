@@ -4,6 +4,12 @@ FEX is a voice-controlled desktop assistant for Windows. It appears as a small, 
 
 Commands can be spoken or typed. Speech is transcribed with Groq, then turned into an action by Gemini. If either service is unavailable, FEX falls back to a local keyword parser so a failed request does not crash the app.
 
+## Demo
+
+![Demo](assets/demo.gif)
+
+That image is a placeholder. Record a short GIF of FEX waking and running a command, save it as `assets/demo.gif`, and this section will show the recording.
+
 ## What it can do
 
 Each wake accepts one command. Supported actions are open, play, and search:
@@ -99,3 +105,7 @@ Optional microphone and speech checks:
 ```
 
 Errors and transcripts are appended to `logs/fex.log` on your computer. That folder is not part of the Git repository.
+
+## License
+
+This project is licensed under the **GNU GPL-3.0**. The full text is in [LICENSE](LICENSE).
